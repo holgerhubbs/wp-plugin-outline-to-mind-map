@@ -3,9 +3,9 @@
  * Plugin Name:       Outline to Mind Map
  * Plugin URI:        https://wordpress.org/plugins/outline-to-mind-map/
  * Description:       Transform any text outline into a visual, interactive mind map that simplifies complex ideas and invites users to explore them like a game—no coding required.
- * Version:           1.0.3
+ * Version:           1.0.4
  * Requires at least: 5.8
- * Tested up to:      6.9
+ * Tested up to:      7.0
  * Requires PHP:      7.4
  * Author:            Holger Hubbs
  * Author URI:        https://www.12dollarwebsites.com/

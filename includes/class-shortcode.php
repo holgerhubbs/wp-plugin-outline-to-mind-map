@@ -94,9 +94,12 @@ class Outline_To_Mind_Map_Shortcode {
         }
         foreach ( self::$token_map as $token => $html ) {
             // wpautop may have wrapped the token in <p> tags.
-            $content = preg_replace(
+            // Use preg_replace_callback so $html is returned verbatim —
+            // preg_replace() would misinterpret dollar signs like "$110"
+            // as backreferences, silently mangling monetary amounts.
+            $content = preg_replace_callback(
                 '/<p>\s*' . preg_quote( $token, '/' ) . '\s*<\/p>/i',
-                $html,
+                fn() => $html,
                 $content
             );
             $content = str_replace( $token, $html, $content );
@@ -161,6 +164,16 @@ class Outline_To_Mind_Map_Shortcode {
         // Use ENT_NOQUOTES so double-quotes in YAML color values are NOT encoded
         // as &quot; which would break markmap-lib's frontmatter YAML parser.
         $escaped_markdown = htmlspecialchars( $full_markdown, ENT_NOQUOTES, 'UTF-8' );
+
+        // Restore & inside markdown link URLs — htmlspecialchars() encodes & → &amp;
+        // everywhere, but query strings like ?month=june&year=2026 must stay intact.
+        // The [text](url) syntax is unambiguous after escaping, so we can safely
+        // target just the URL portion between ( and ).
+        $escaped_markdown = preg_replace_callback(
+            '/\[([^\]]*)\]\(([^)]+)\)/',
+            fn( $m ) => '[' . $m[1] . '](' . str_replace( '&amp;', '&', $m[2] ) . ')',
+            $escaped_markdown
+        );
 
         // Return without wp_kses — it strips <script> content. The markdown is
         // safely escaped above; div attrs are escaped with esc_attr().

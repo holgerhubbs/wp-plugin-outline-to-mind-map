@@ -4,9 +4,9 @@ Donate link: https://ko-fi.com/holgerhubbs
 Support email: outline-to-mind-map@holger.us
 Tags: mindmap, mind map, outline, visual thinking, visualization
 Requires at least: 5.8
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,9 @@ No. The Markmap scripts are only loaded on pages that contain the shortcode.
 3. The Settings page with parameter reference
 
 == Changelog ==
+
+= 1.0.6 =
+* Tested with WordPress 7.1
 
 = 1.0.5 =
 * Added support for markdown links [text](url) in mind map nodes
